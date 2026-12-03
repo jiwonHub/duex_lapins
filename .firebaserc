@@ -1,5 +1,15 @@
 {
   "projects": {
     "default": "duex-lapins"
-  }
+  },
+  "targets": {
+    "duex-lapins": {
+      "hosting": {
+        "shop": [
+          "deux-lapins-shop"
+        ]
+      }
+    }
+  },
+  "etags": {}
 }

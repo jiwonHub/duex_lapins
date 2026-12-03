@@ -1,0 +1,47 @@
+import 'package:deux_lapins/app/di/providers.dart';
+import 'package:deux_lapins/features/auth/presentation/viewmodels/auth_view_model.dart';
+import 'package:deux_lapins/features/inquiries/domain/models/product_inquiry.dart';
+import 'package:deux_lapins/features/inquiries/domain/repositories/inquiry_repository.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+
+final productInquiriesProvider =
+FutureProvider.family<List<ProductInquiry>, String>((ref, productId) {
+  ref.watch(
+    authViewModelProvider.select((auth) => auth.user?.id),
+  );
+
+  return ref.watch(inquiryRepositoryProvider).getProductInquiries(productId);
+});
+
+final productInquiryActionsProvider = Provider<ProductInquiryActions>(
+      (ref) => ProductInquiryActions(
+    ref.watch(inquiryRepositoryProvider),
+  ),
+);
+
+class ProductInquiryActions {
+  const ProductInquiryActions(this._repository);
+
+  final InquiryRepository _repository;
+
+  Future<void> create({
+    required String productId,
+    required String title,
+    required String question,
+    required bool secret,
+  }) {
+    final normalizedTitle = title.trim();
+    final normalizedQuestion = question.trim();
+
+    if (normalizedTitle.isEmpty || normalizedQuestion.isEmpty) {
+      throw StateError('문의 제목과 내용을 입력해주세요.');
+    }
+
+    return _repository.createProductInquiry(
+      productId: productId,
+      title: normalizedTitle,
+      question: normalizedQuestion,
+      secret: secret,
+    );
+  }
+}

@@ -1,6 +1,7 @@
 {
   "hosting": {
     "public": "build/web",
+    "target": "shop",
     "ignore": [
       "firebase.json",
       "**/.*",

@@ -1,11 +1,13 @@
-import 'package:deux_lapins/ui/shared/app_header.dart';
+
 import 'package:deux_lapins/app/app_routes.dart';
-import 'package:deux_lapins/ui/shared/app_sidebar.dart';
 import 'package:deux_lapins/core/responsive/app_breakpoints.dart';
 import 'package:deux_lapins/core/theme/app_theme.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+
+import 'package:deux_lapins/app/widgets/app_header.dart';
+import 'package:deux_lapins/app/widgets/app_sidebar.dart';
 
 class AppShell extends StatelessWidget {
   const AppShell({
@@ -21,8 +23,9 @@ class AppShell extends StatelessWidget {
   Widget build(BuildContext context) {
     return LayoutBuilder(
       builder: (context, constraints) {
-        final desktop =
-            kIsWeb || constraints.maxWidth >= AppBreakpoints.desktop;
+        final desktop = kIsWeb
+            ? constraints.maxWidth >= AppBreakpoints.mobile
+            : constraints.maxWidth >= AppBreakpoints.desktop;
 
         if (desktop) {
           return Scaffold(
@@ -54,7 +57,9 @@ class AppShell extends StatelessWidget {
         return Scaffold(
           drawer: Builder(
             builder: (drawerContext) => Drawer(
-              width: 272,
+              width: constraints.maxWidth < 272
+                  ? constraints.maxWidth
+                  : 272,
               shape: const RoundedRectangleBorder(),
               child: AppSidebar(
                 currentSection: currentSection,
@@ -143,6 +148,7 @@ class AppShell extends StatelessWidget {
       case AppSection.orderComplete:
         return 3;
       case AppSection.account:
+      case AppSection.recentlyViewed:
       case AppSection.orders:
       case AppSection.orderDetail:
       case AppSection.addresses:

@@ -1,26 +1,28 @@
 import 'package:deux_lapins/app/app_routes.dart';
 import 'package:deux_lapins/app/app_shell.dart';
-import 'package:deux_lapins/ui/account/account_page.dart';
-import 'package:deux_lapins/ui/account/addresses_page.dart';
-import 'package:deux_lapins/ui/account/order_detail_page.dart';
-import 'package:deux_lapins/ui/account/orders_page.dart';
-import 'package:deux_lapins/ui/account/profile_page.dart';
-import 'package:deux_lapins/ui/account/settings_page.dart';
-import 'package:deux_lapins/ui/inquiries/inquiries_page.dart';
-import 'package:deux_lapins/ui/auth/kakao_callback_page.dart';
-import 'package:deux_lapins/ui/auth/login_page.dart';
-import 'package:deux_lapins/ui/auth/auth_gate.dart';
-import 'package:deux_lapins/ui/cart/cart_page.dart';
-import 'package:deux_lapins/ui/catalog/brands_page.dart';
-import 'package:deux_lapins/ui/catalog/catalog_page.dart';
-import 'package:deux_lapins/ui/catalog/home_page.dart';
-import 'package:deux_lapins/ui/catalog/journal_page.dart';
-import 'package:deux_lapins/ui/catalog/journal_detail_page.dart';
-import 'package:deux_lapins/ui/catalog/product_detail_page.dart';
-import 'package:deux_lapins/ui/catalog/search_page.dart';
-import 'package:deux_lapins/ui/checkout/checkout_page.dart';
-import 'package:deux_lapins/ui/checkout/order_complete_page.dart';
-import 'package:deux_lapins/ui/wishlist/wishlist_page.dart';
+import 'package:deux_lapins/features/account/presentation/pages/account_page.dart';
+import 'package:deux_lapins/features/account/presentation/pages/addresses_page.dart';
+import 'package:deux_lapins/features/orders/presentation/pages/order_detail_page.dart';
+import 'package:deux_lapins/features/orders/presentation/pages/orders_page.dart';
+import 'package:deux_lapins/features/account/presentation/pages/profile_page.dart';
+import 'package:deux_lapins/features/account/presentation/pages/settings_page.dart';
+import 'package:deux_lapins/features/inquiries/presentation/pages/inquiries_page.dart';
+import 'package:deux_lapins/features/auth/presentation/pages/kakao_callback_page.dart';
+import 'package:deux_lapins/features/auth/presentation/pages/login_page.dart';
+import 'package:deux_lapins/features/auth/presentation/pages/signup_page.dart';
+import 'package:deux_lapins/features/auth/presentation/pages/auth_gate.dart';
+import 'package:deux_lapins/features/cart/presentation/pages/cart_page.dart';
+import 'package:deux_lapins/features/brands/presentation/pages/brands_page.dart';
+import 'package:deux_lapins/features/products/presentation/pages/catalog_page.dart';
+import 'package:deux_lapins/features/home/presentation/pages/home_page.dart';
+import 'package:deux_lapins/features/journals/presentation/pages/journal_page.dart';
+import 'package:deux_lapins/features/journals/presentation/pages/journal_detail_page.dart';
+import 'package:deux_lapins/features/products/presentation/pages/product_detail_page.dart';
+import 'package:deux_lapins/features/products/presentation/pages/search_page.dart';
+import 'package:deux_lapins/features/products/presentation/pages/recently_viewed_page.dart';
+import 'package:deux_lapins/features/checkout/presentation/pages/checkout_page.dart';
+import 'package:deux_lapins/features/checkout/presentation/pages/order_complete_page.dart';
+import 'package:deux_lapins/features/wishlist/presentation/pages/wishlist_page.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
@@ -139,6 +141,17 @@ final GoRouter appRouter = GoRouter(
           ),
         ),
         GoRoute(
+          path: '/recently-viewed',
+          redirect: (context, state) => AppRoutePath.recentlyViewed,
+        ),
+        GoRoute(
+          path: AppRoutePath.recentlyViewed,
+          pageBuilder: (context, state) => _page(
+            state,
+            const RecentlyViewedPage(),
+          ),
+        ),
+        GoRoute(
           path: AppRoutePath.cart,
           pageBuilder: (context, state) => _page(
             state,
@@ -168,7 +181,10 @@ final GoRouter appRouter = GoRouter(
         ),
         GoRoute(
           path: AppRoutePath.join,
-          redirect: (context, state) => AppRoutePath.login,
+          pageBuilder: (context, state) => _page(
+            state,
+            const SignupPage(),
+          ),
         ),
         GoRoute(
           path: AppRoutePath.login,

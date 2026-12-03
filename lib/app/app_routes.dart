@@ -9,6 +9,7 @@ enum AppSection {
   search,
   productDetail,
   wishlist,
+  recentlyViewed,
   cart,
   checkout,
   orderComplete,
@@ -36,6 +37,7 @@ class AppRoutePath {
       '/journal/${Uri.encodeComponent(id)}';
   static const String search = '/search';
   static const String wishlist = '/wishlist';
+  static const String recentlyViewed = '/account/recently-viewed';
   static const String cart = '/cart';
   static const String checkout = '/checkout';
   static const String orderComplete = '/order-complete';
@@ -73,6 +75,8 @@ class AppRoutePath {
         return search;
       case AppSection.wishlist:
         return wishlist;
+      case AppSection.recentlyViewed:
+        return recentlyViewed;
       case AppSection.cart:
         return cart;
       case AppSection.checkout:
@@ -131,6 +135,8 @@ class AppRoutePath {
         return AppSection.search;
       case wishlist:
         return AppSection.wishlist;
+      case recentlyViewed:
+        return AppSection.recentlyViewed;
       case cart:
         return AppSection.cart;
       case checkout:
